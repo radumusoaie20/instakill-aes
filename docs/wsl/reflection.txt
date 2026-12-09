@@ -1,0 +1,29 @@
+For today used mostly the following commands for Linux:
+
+0. sudo - to do stuff as super user 
+1. cd - to change directories
+2. mkdir - to make directories
+3. chmod - to change file permissions (mostly used chmod +x to have files, especially .sh files seen as executable)
+4 service - to manage services (sudo service postgres start)
+5. systemctl - to control services (sudo systemctl postgres start)
+6. clear - to clear the terminal
+7. ls - to list the directory items
+8. hostname - to get info regarding the host, after installing net-tools, the flag -I gives the host IP (the WSL IP)
+9. apt install - to install packages
+10. ip route - to see the IP routing table for WSL
+11. awk - to perform text transformation
+
+
+Upon getting to this point, not many issues were encountered regarding the connection between the frontend and backend.
+Only had to modify the frontend to not have a hardcoded "localhost" and that was mostly it.
+
+The issues encountered are regarding external services, the local LLM that is hosted on Windows, not WSL and it doesn't work
+(and it is an open issue). Tried to enable CORS on its server side (thought that it may be blocked due to CORS as it is having
+a different IP) and then tried to start the LLM server and binding it to 0.0.0.0 in order to allow it to accept talking to
+any IP address, not just the default loopback (localhost) address. Didn't work as well, so thought that maybe Windows Firewall
+is blocking the connection, added on the machine a new ACL for it, to allow for the IP address for WSL (using IP and mask in case
+it changes) to allow connections to port 12345 and somehow there are still issues regarding it. Soon will investigate HyperV as
+it may be part of it and blocking the connection instead from WSL to the Windows host.
+
+Other than that, proxying works, which is a good thing, this way clients cannot find out who the web client is talking too by just looking
+in the networking tab and only the LLM service is right now not functional (for now).

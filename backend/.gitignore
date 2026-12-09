@@ -4,3 +4,4 @@ bin
 /instakill.db-shm
 /instakill.db-wal
 /media-test/
+.env

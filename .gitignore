@@ -21,3 +21,5 @@ gradle/wrapper/
 .temp/
 
 .vscode/changelists.json
+
+logs/**

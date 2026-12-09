@@ -1,0 +1,43 @@
+version: '3.8'
+services:
+  db:
+    image: docker.io/library/postgres:16
+    environment:
+       POSTGRES_USER: ${POSTGRES_USER:-myuser}
+       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+       POSTGRES_DB: instakill_db
+    ports:
+      - "${DB_PORT:-5432}:5432"
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: instakill-backend
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instakill_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-myuser}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+    depends_on:
+      - db
+
+  backend_second:
+    image: instakill-backend
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instakill_db
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-myuser}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+    ports:
+      - "${BACKEND_PORT_SECOND:-8081}:8081"
+
+    depends_on:
+      - db
+
+
+volumes:
+  pgdata:
