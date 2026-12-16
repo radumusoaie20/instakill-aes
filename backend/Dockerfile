@@ -15,7 +15,6 @@ COPY gradle/ gradle
 # Copy source code
 
 COPY src src
-COPY media media
 
 RUN chmod +x gradlew
 

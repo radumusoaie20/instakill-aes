@@ -29,6 +29,11 @@ spring:
     multipart:
       max-file-size: 200MB
       max-request-size: 200MB
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
 server:
   servlet:
     context-path: /
@@ -52,6 +57,10 @@ instakill:
     ntfy:
       url: https://ntfy.sh
       topic: instakill-cool-posts
+  rabbitmq:
+    enabled: ${RABBITMQ_ENABLED:true}
+    queues:
+      like-events: ${RABBITMQ_LIKE_EVENTS_QUEUE:like_events}
   llm:
   url: ${LOCAL_LLM_URL:}
   host: ${LOCAL_LLM_HOST:localhost}

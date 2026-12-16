@@ -13,6 +13,9 @@ spring:
       ddl-auto: create-drop
   main:
     web-application-type: servlet
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
 server:
   servlet:
     context-path: /
@@ -26,6 +29,8 @@ instakill:
     ntfy:
       url: https://ntfy.sh
       topic: instakill-test-posts
+  rabbitmq:
+    enabled: false
   llm:
     host: localhost
     port: 12345
