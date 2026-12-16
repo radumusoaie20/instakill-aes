@@ -1,31 +1,22 @@
-
 # =========== STAGE 1 ==============
 #      Build the application
 
-FROM docker.io/library/gradle:jdk21-corretto AS build
+FROM docker.io/library/gradle:8.9.0-jdk21 AS build
 
 WORKDIR /build
 
-# Copy wrapper and build files
-
-COPY gradlew gradlew
+# Copy build scripts first so dependencies are cached in their own image layer
 COPY build.gradle.kts settings.gradle.kts ./
-COPY gradle/ gradle
+RUN gradle dependencies --no-daemon
 
-# Copy source code
-
+# Copy source code and build only the executable Spring Boot JAR
 COPY src src
-
-RUN chmod +x gradlew
-
-# Build the application
-
-RUN ./gradlew assemble --no-daemon
+RUN gradle bootJar --no-daemon
 
 # ============= STAGE 2 =============
 # 	Run the application
 
-FROM docker.io/library/gradle:jdk21-corretto
+FROM docker.io/library/eclipse-temurin:21-jre
 
 WORKDIR /app
 
@@ -37,6 +28,3 @@ ARG PROFILE=postgres
 ENV SPRING_PROFILES_ACTIVE=${PROFILE}
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
-
-
-

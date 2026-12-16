@@ -1,0 +1,12 @@
+.gradle/
+.idea/
+.vscode/
+bin/
+build/
+gradle/
+gradlew
+gradlew.bat
+instakill.db*
+media/
+media-test/
+scripts/.venv/
