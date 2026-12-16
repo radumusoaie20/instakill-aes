@@ -11,6 +11,16 @@ services:
 
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - instakill-net
+
+  rabbitmq:
+    image: docker.io/library/rabbitmq:4-management
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    networks:
+      - instakill-net
 
   backend1:
     image: instakill-backend
@@ -20,10 +30,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instakill_db
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-myuser}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+      RABBITMQ_HOST: rabbitmq
     expose:
       - "8080"
     depends_on:
       - db
+      - rabbitmq
     networks:
       - instakill-net
 
@@ -35,10 +47,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instakill_db
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-myuser}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+      RABBITMQ_HOST: rabbitmq
     expose:
       - "8080"
     depends_on:
       - db
+      - rabbitmq
     networks:
       - instakill-net
 
@@ -50,10 +64,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/instakill_db
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-myuser}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-mypassword}
+      RABBITMQ_HOST: rabbitmq
     expose:
       - "8080"
     depends_on:
       - db
+      - rabbitmq
     networks:
       - instakill-net
 
